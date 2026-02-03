@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reena - Will you be my Valentine? ❤️</title>
+  <style>
+    :root{
+      --bg1:#ffd7e8;
+      --bg2:#ffe7f5;
+      --accent:#ff6b9a;
+      --accent-dark:#ff3b7a;
+      --yes-bg:#6ee7b7;
+      --yes-bg-dark:#3fd08f;
+      --no-bg:#f3f4f6;
+      --card-bg: rgba(255,255,255,0.75);
+      --shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .card{
+      width:920px;
+      max-width:94vw;
+      height:520px;
+      background:var(--card-bg);
+      border-radius:28px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      flex-direction:column;
+      gap:18px;
+      text-align:center;
+    }
+
+    h1{
+      margin:0;
+      font-size:2.2rem;
+      color:#4b2b3b;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+      line-height:1.05;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    p.sub{
+      margin:0;
+      color:#6b4b5b;
+      font-size:1rem;
+      opacity:0.95;
+    }
+
+    .stage{
+      width:100%;
+      max-width:760px;
+      flex:1 1 auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    .scene{
+      width:420px;
+      height:320px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .penguin {
+      width:220px;
+      height:220px;
+      transform-origin:50% 70%;
+      animation: dance 1.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes dance{
+      0%   { transform: translateY(0px) rotate(-3deg); }
+      25%  { transform: translateY(-8px) rotate(3deg); }
+      50%  { transform: translateY(0px) rotate(-3deg); }
+      75%  { transform: translateY(-8px) rotate(3deg); }
+      100% { transform: translateY(0px) rotate(-3deg); }
+    }
+
+    .actions{
+      display:flex;
+      gap:22px;
+      align-items:center;
+      justify-content:center;
+      margin-top:6px;
+    }
+
+    .btn{
+      border:none;
+      outline:none;
+      cursor:pointer;
+      padding:18px 36px;
+      border-radius:999px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      transition: transform .12s ease, box-shadow .12s ease;
+      user-select:none;
+      font-weight:700;
+      font-family:inherit;
+    }
+    .btn:active{ transform: translateY(2px) scale(.995); }
+
+    .yes{
+      background: linear-gradient(180deg,var(--yes-bg),var(--yes-bg-dark));
+      color: #05331d;
+      font-size:2.1rem;
+      padding:22px 48px;
+      letter-spacing:1px;
+      z-index: 2;
+    }
+
+    /* The no button will be positioned around the viewport (fixed) */
+    .no {
+      position:fixed; /* allow full-screen movement */
+      left: 65%;      /* initial placement */
+      top: 62%;
+      transform: translate(-50%,-50%);
+      background: var(--no-bg);
+      color:#333;
+      font-size:0.9rem;
+      padding:10px 18px;
+      border-radius:999px;
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+      cursor:pointer;
+      transition: left 400ms cubic-bezier(.2,.9,.2,1), top 400ms cubic-bezier(.2,.9,.2,1);
+      will-change: left, top, transform;
+      z-index: 999;
+      user-select:none;
+    }
+
+    /* Playful tip */
+    .tip{
+      font-size:0.95rem;
+      opacity:0.95;
+      margin-top:6px;
+      color:#74485b;
+      font-weight:600;
+    }
+
+    .overlay{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.0), rgba(255,255,255,0.6));
+      pointer-events:none;
+      opacity:0;
+      transition:opacity .3s ease;
+      flex-direction:column;
+      gap:12px;
+      padding:18px;
+    }
+    .overlay.show{
+      opacity:1;
+      pointer-events:auto;
+    }
+    .heart-pop{
+      font-size:2.1rem;
+      color:var(--accent-dark);
+      transform:scale(0.9);
+      animation: pop 0.9s ease forwards;
+    }
+    @keyframes pop{
+      0% { transform: scale(0.6); opacity:0; }
+      40% { transform: scale(1.12); opacity:1; }
+      100% { transform: scale(1); opacity:1; }
+    }
+
+    .confetti{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .c{
+      position:absolute;
+      width:10px;
+      height:14px;
+      opacity:0.95;
+      transform-origin:center;
+      border-radius:2px;
+      animation: conf 1.6s linear forwards;
+    }
+    @keyframes conf{
+      to { transform: translateY(420px) rotate(360deg) translateX(60px); opacity:1; }
+    }
+
+    /* Small fixed GIF in the right corner (hidden until YES click) */
+    .gif-corner{
+      position:fixed;
+      right:18px;
+      bottom:18px;
+      width:160px;
+      max-width:22vw;
+      z-index:2000;
+      border-radius:12px;
+      overflow:hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      transform-origin:100% 100%;
+      transform: scale(0.92);
+      transition: transform .32s cubic-bezier(.2,.9,.2,1), opacity .24s ease;
+      opacity:0;
+      pointer-events:none;
+      background: rgba(255,255,255,0.85);
+      padding:6px;
+    }
+    .gif-corner.show{
+      opacity:1;
+      transform: scale(1);
+    }
+
+    /* ensure the tenor embed inside fits */
+    .gif-corner .tenor-gif-embed { width:100% !important; height:auto !important; }
+
+    @media (max-width:640px){
+      .scene{ width:320px; height:260px; }
+      .penguin{ width:180px; height:180px; }
+      .card{ height:auto; padding:18px; gap:12px; }
+      h1{ font-size:1.6rem; }
+      .yes{ font-size:1.6rem; padding:16px 34px; }
+      .gif-corner{ width:126px; right:12px; bottom:12px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="card" id="card" aria-live="polite">
+    <h1>
+      Reena - Will you be my Valentine? <span aria-hidden="true">❤️</span>
+    </h1>
+    <p class="sub">I made this just for you 💖</p>
+
+    <div class="stage">
+      <div class="scene" aria-hidden="true">
+        <svg width="420" height="320" viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute; left:50%; transform:translateX(-50%); opacity:0.95;">
+          <path d="M210 40 C250 -10, 350 10, 350 90 C350 180, 210 260, 210 260 C210 260, 70 180, 70 90 C70 10, 170 -10, 210 40 Z" fill="#ffd5e6" opacity="0.95"/>
+        </svg>
+
+        <svg class="penguin" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="cute penguin">
+          <ellipse cx="100" cy="120" rx="62" ry="72" fill="#222" />
+          <ellipse cx="100" cy="125" rx="40" ry="52" fill="#fff"/>
+          <circle cx="100" cy="64" r="44" fill="#222"/>
+          <ellipse cx="100" cy="74" rx="28" ry="24" fill="#fff"/>
+          <circle cx="88" cy="72" r="6" fill="#111"/>
+          <circle cx="112" cy="72" r="6" fill="#111"/>
+          <path d="M100 86 L108 96 L92 96 Z" fill="#ffb03b"/>
+          <circle cx="76" cy="84" r="4" fill="#ffb0c5" opacity="0.9"/>
+          <circle cx="124" cy="84" r="4" fill="#ffb0c5" opacity="0.9"/>
+          <ellipse cx="82" cy="186" rx="12" ry="6" fill="#ffb03b"/>
+          <ellipse cx="118" cy="186" rx="12" ry="6" fill="#ffb03b"/>
+          <g transform="translate(138,110) rotate(-20)">
+            <path d="M10 0 C4 -4, -6 -2, -8 4 C-10 10, -4 16, 6 22 C16 16, 22 10, 20 4 C18 -2, 12 -4, 10 0 Z" fill="#ff6b9a" opacity="0.98"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="actions" aria-hidden="true">
+      <button class="btn yes" id="yesBtn">YES</button>
+      <!-- Keep container to preserve layout, but the .no button moves across viewport -->
+      <div style="width:210px;height:64px;"></div>
+    </div>
+
+    <div class="tip" id="tip">no seems a bit shy 😈</div>
+
+    <div class="overlay" id="overlay" role="dialog" aria-hidden="true">
+      <div class="heart-pop">💖 She said YES! 💖</div>
+      <div style="font-weight:700; color:#5b3140">Yay — congrats!</div>
+    </div>
+
+    <div class="confetti" id="confetti"></div>
+  </div>
+
+  <!-- The moving NO button is placed outside the flow so it can travel across the screen -->
+  <button class="btn no" id="noBtn" aria-label="no">no</button>
+
+  <!-- Small Tenor GIF that appears in the right corner when YES is clicked -->
+  <div id="gifCorner" class="gif-corner" aria-hidden="true" role="img" title="celebration GIF" >
+    <div class="tenor-gif-embed" data-postid="14168345480477795547" data-share-method="host" data-aspect-ratio="0.558233" data-width="100%"><a href="https://tenor.com/view/dance-gif-14168345480477795547">Dance GIF</a> from <a href="https://tenor.com/search/dance-gifs">Dance GIFs</a></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const overlay = document.getElementById('overlay');
+    const confettiRoot = document.getElementById('confetti');
+    const gifCorner = document.getElementById('gifCorner');
+
+    // Movement settings (faster, fluid, full-screen)
+    let moveIntervalMs = 450;   // how often we pick a new target
+    let moveDurationMs = 380;   // CSS transition duration (ms)
+    const edgePadding = 40;     // padding from viewport edges
+    let moveTimer = null;
+    let lastMoveAt = 0;
+    let avoidCooldown = false;
+
+    // position helper: place button at x,y (pixels), center aligned
+    function placeAt(x, y, instant = false) {
+      noBtn.style.transition = instant ? 'none' : `left ${moveDurationMs}ms cubic-bezier(.2,.9,.2,1), top ${moveDurationMs}ms cubic-bezier(.2,.9,.2,1)`;
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+      lastMoveAt = Date.now();
+    }
+
+    // pick a random target within viewport bounds
+    function randomTarget() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const x = edgePadding + Math.random() * (w - edgePadding*2);
+      const y = edgePadding + Math.random() * (h - edgePadding*2);
+      return {x, y};
+    }
+
+    // Move to random targets continuously
+    function startRandomMotion() {
+      const init = randomTarget();
+      placeAt(init.x, init.y, true);
+
+      if (moveTimer) clearInterval(moveTimer);
+      moveTimer = setInterval(() => {
+        const t = randomTarget();
+        placeAt(t.x, t.y, false);
+      }, moveIntervalMs);
+    }
+
+    // If cursor gets too close, dodge away immediately
+    function dodgeFromPointer(px, py) {
+      if (avoidCooldown) return;
+      avoidCooldown = true;
+      setTimeout(() => avoidCooldown = false, 300); // short cooldown to avoid jitter
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const dx = (px > w/2) ? -1 : 1;
+      const dy = (py > h/2) ? -1 : 1;
+
+      // push it away strongly in a (dx,dy) direction but keep inside bounds
+      const push = 220;
+      let newX = px + dx * push;
+      let newY = py + dy * push;
+
+      // clamp
+      newX = Math.max(edgePadding, Math.min(w - edgePadding, newX));
+      newY = Math.max(edgePadding, Math.min(h - edgePadding, newY));
+
+      // move fast
+      placeAt(newX, newY, false);
+    }
+
+    // mouse move handler to detect proximity and increase activity
+    window.addEventListener('mousemove', (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const centerX = rect.left + rect.width/2;
+      const centerY = rect.top + rect.height/2;
+      const dx = e.clientX - centerX;
+      const dy = e.clientY - centerY;
+      const dist = Math.hypot(dx, dy);
+
+      // if cursor is very close, dodge to opposite side
+      if (dist < 140) {
+        dodgeFromPointer(e.clientX, e.clientY);
+      }
+
+      // if cursor hovers over the button itself, push away immediately
+      if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+        dodgeFromPointer(e.clientX, e.clientY);
+      }
+    });
+
+    // allow clicking to "catch" it (rare)
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert("Woah, you caught it! But this button is shy 😅");
+    });
+
+    // YES: celebration + show small GIF in corner
+    yesBtn.addEventListener('click', (e)=>{
+      // show overlay and GIF
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden','false');
+      gifCorner.classList.add('show');
+      gifCorner.setAttribute('aria-hidden','false');
+      launchConfetti();
+
+      // Ensure Tenor embed script is present / runs
+      if (!document.querySelector('script[src="https://tenor.com/embed.js"]')) {
+        const s = document.createElement('script');
+        s.type = 'text/javascript';
+        s.async = true;
+        s.src = 'https://tenor.com/embed.js';
+        document.body.appendChild(s);
+      } else {
+        // If script already present, Tenor usually auto-initializes, but re-create a small timeout to let it parse.
+        setTimeout(() => {
+          // If Tenor provides a global re-init function in future, it would be called here.
+          // Most embeds will auto-render once present in the DOM.
+        }, 120);
+      }
+    });
+
+    // Confetti
+    function launchConfetti(){
+      const colors = ["#ff6b9a","#ffb03b","#6ee7b7","#9ad0ff","#ffd7e8","#c49bff"];
+      for(let i=0;i<36;i++){
+        const el = document.createElement('div');
+        el.className = 'c';
+        el.style.left = (10 + Math.random()*80) + '%';
+        el.style.top = (2 + Math.random()*30) + '%';
+        el.style.background = colors[Math.floor(Math.random()*colors.length)];
+        el.style.transform = `rotate(${Math.random()*360}deg)`;
+        el.style.width = (6 + Math.random()*14) + 'px';
+        el.style.height = (8 + Math.random()*22) + 'px';
+        el.style.borderRadius = (Math.random()>0.5?2:30)+'%';
+        el.style.animationDelay = (Math.random()*0.25)+'s';
+        el.style.opacity = 1;
+        confettiRoot.appendChild(el);
+        setTimeout(()=> el.remove(), 2400);
+      }
+    }
+
+    // Start motion
+    startRandomMotion();
+
+    // Make sure button stays within new window size
+    window.addEventListener('resize', () => {
+      const rect = noBtn.getBoundingClientRect();
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      let x = rect.left + rect.width/2;
+      let y = rect.top + rect.height/2;
+      x = Math.max(edgePadding, Math.min(w - edgePadding, x));
+      y = Math.max(edgePadding, Math.min(h - edgePadding, y));
+      placeAt(x, y, true);
+    });
+
+    // Small touch support: on touchstart, dodge away
+    window.addEventListener('touchstart', (e) => {
+      const t = e.touches[0];
+      dodgeFromPointer(t.clientX, t.clientY);
+    }, {passive:true});
+  </script>
+
+  <!-- Tenor embed script (keeps the GIF embed working) -->
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</body>
+</html>
